@@ -71,3 +71,34 @@ progress {
   border-radius: 12px;
   padding: 0 24px;
 }
+
+fieldset {
+  margin: 0 0 16px;
+  border: 2px solid var(--garis);
+  border-radius: 8px;
+}
+
+fieldset label {
+  display: block;
+  padding: 8px 0;
+}
+
+/* Khusus layar HP */
+@media (max-width: 600px) {
+  .container { padding: 0 16px; }
+
+  nav { justify-content: flex-start; column-gap: 24px; }
+  nav strong { width: 100%; padding-top: 16px; }
+  nav ul { gap: 16px; }
+
+  section { margin: 32px 0; }
+
+  .tombol {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+/* Pilihan kuis ke bawah */
+fieldset { margin: 0 0 16px; }
+fieldset label { display: block; padding: 10px 0; }
