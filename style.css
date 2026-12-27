@@ -102,3 +102,17 @@ fieldset label {
 /* Pilihan kuis ke bawah */
 fieldset { margin: 0 0 16px; }
 fieldset label { display: block; padding: 10px 0; }
+
+/* Font dan menu */
+body { font-family: "Trebuchet MS", Verdana, sans-serif; }
+
+nav a {
+  display: inline-block;
+  padding: 6px 14px;
+  border: 2px solid var(--garis);
+  border-radius: 20px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+nav ul { gap: 8px; }
