@@ -116,3 +116,23 @@ nav a {
 }
 
 nav ul { gap: 8px; }
+
+/* Mode gelap */
+body.gelap {
+  --bg: #0f172a;
+  --teks: #f1f5f9;
+  --garis: #475569;
+  --aksen: #93c5fd;
+}
+
+nav button {
+  font: inherit;
+  padding: 8px 16px;
+  border: 2px solid var(--garis);
+  border-radius: 20px;
+  background: var(--bg);
+  color: var(--teks);
+  cursor: pointer;
+}
+
+body.gelap .tombol { color: #0f172a; }
