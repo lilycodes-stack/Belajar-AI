@@ -6,6 +6,9 @@ const daftarSoal = [
     alasan: '<a> membuat link, href adalah atributnya.' },
   { tanya: 'Tag untuk menampilkan gambar?', pilihan: ['<pic>', '<image>', '<img>'], benar: 2,
     alasan: '<img> memakai atribut src dan alt.' }
+      ,
+  { tanya: 'Properti CSS untuk warna tulisan?', pilihan: ['font-color', 'color', 'text-color'], benar: 1,
+    alasan: 'color dipakai untuk warna tulisan.' }
 ];
 
 const formKuis = document.querySelector('#form-kuis');
