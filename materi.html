@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Materi - Teman Belajar</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="container">
+    <nav>
+      <strong>Teman Belajar</strong>
+      <ul>
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="materi.html">Materi</a></li>
+        <li><a href="kuis.html">Kuis</a></li>
+        <li><a href="latihan.html">Latihan</a></li>
+        <li><a href="profile.html">Profil</a></li>
+        <li><button type="button" id="tombol-tema">Mode gelap</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1>Daftar materi</h1>
+    <p>Klik bab yang mau dipelajari.</p>
+
+    <details class="kartu" open style="margin-bottom: 16px; padding: 16px 24px;">
+      <summary style="cursor: pointer; font-weight: bold;">1. HTML: isi halaman</summary>
+      <p>HTML menyusun isi halaman web, misalnya judul, paragraf, dan tombol.</p>
+      <pre><code>&lt;h1&gt;Halo dunia&lt;/h1&gt;
+&lt;p&gt;Ini paragraf pertama.&lt;/p&gt;</code></pre>
+    </details>
+    <details class="kartu" style="margin-bottom: 16px; padding: 16px 24px;">
+      <summary style="cursor: pointer; font-weight: bold;">2. CSS: tampilan</summary>
+      <p>CSS mengatur warna, ukuran, dan tata letak.</p>
+      <pre><code>h1 {
+  color: navy;
+  text-align: center;
+}</code></pre>
+    </details>
+    <details class="kartu" style="margin-bottom: 16px; padding: 16px 24px;">
+      <summary style="cursor: pointer; font-weight: bold;">3. JavaScript: interaksi</summary>
+      <p>JavaScript membuat halaman bereaksi, misalnya saat tombol diklik.</p>
+      <pre><code>const tombol = document.querySelector('button');
+tombol.addEventListener('click', function () {
+  alert('Halo!');
+});</code></pre>
+    </details>
+
+    <section>
+      <label for="catatan">Catatan saya</label>
+      <textarea id="catatan" rows="6" placeholder="Tulis rangkumanmu di sini"></textarea>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
