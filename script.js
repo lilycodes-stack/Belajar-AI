@@ -56,3 +56,26 @@ if (catatan) {
     simpan('catatan-html', catatan.value);
   });
 }
+
+// 4. Bar progres: dihitung dari bab yang dicentang
+// Di halaman Materi: tambahkan kotak centang di setiap bab
+document.querySelectorAll('details').forEach(function (bab, i) {
+  const label = document.createElement('label');
+  const kotak = document.createElement('input');
+  kotak.type = 'checkbox';
+  kotak.checked = baca('bab' + i) === 'ya';
+  kotak.addEventListener('change', function () {
+    simpan('bab' + i, kotak.checked ? 'ya' : 'tidak');
+  });
+  label.append(kotak, ' Sudah paham');
+  bab.append(label);
+});
+
+// Di Beranda: isi bar sesuai jumlah bab yang dicentang
+const bar = document.querySelector('progress');
+
+if (bar) {
+  const selesai = [0, 1, 2].filter(function (i) { return baca('bab' + i) === 'ya'; }).length;
+  bar.value = Math.round(selesai / 3 * 100);
+  bar.after(selesai + ' dari 3 bab selesai');
+}
