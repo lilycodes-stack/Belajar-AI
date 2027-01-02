@@ -28,13 +28,31 @@ const status = document.querySelector('#status-target');
 const hariIni = new Date().toDateString();
 
 function pasangTarget(selesai) {
-  status.textContent = selesai ? 'Target hari ini tercapai!' : 'Belum selesai.';
+  // Lily yang terkumpul (minimal 1 kalau hari ini sudah selesai)
+  const lily = Math.max(Number(baca('jumlahLily')) || 0, selesai ? 1 : 0);
+  const teks = selesai ? 'Target hari ini tercapai!' : 'Belum selesai.';
+  status.textContent = lily ? teks + ' Lily kamu: ' + '🌸'.repeat(Math.min(lily, 10)) + ' (' + lily + ')' : teks;
   tombolSelesai.disabled = selesai;
 }
 
-pasangTarget(baca('targetSelesai') === hariIni);
+// Hanya jalan di halaman yang punya tombolnya
+if (tombolSelesai) {
+  pasangTarget(baca('targetSelesai') === hariIni);
 
-tombolSelesai.addEventListener('click', function () {
-  simpan('targetSelesai', hariIni);
-  pasangTarget(true);
-});
+  tombolSelesai.addEventListener('click', function () {
+    simpan('targetSelesai', hariIni);
+    simpan('jumlahLily', (Number(baca('jumlahLily')) || 0) + 1);
+    pasangTarget(true);
+  });
+}
+
+// 3. Catatan
+const catatan = document.querySelector('#catatan');
+
+if (catatan) {
+  catatan.value = baca('catatan-html') || '';
+
+  catatan.addEventListener('input', function () {
+    simpan('catatan-html', catatan.value);
+  });
+}
